@@ -1,0 +1,22 @@
+spring:
+  config:
+    activate:
+      on-profile: local
+  datasource:
+    url: jdbc:h2:mem:finarodb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+
+springdoc:
+  swagger-ui:
+    path: /finaro-swagger.html
+    operationsSorter: method
+
+logging:
+  level:
+    ROOT: INFO
+
+---

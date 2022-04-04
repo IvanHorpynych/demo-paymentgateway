@@ -1,0 +1,20 @@
+**/target
+.idea
+**/*.iml
+
+# target folders
+*/*/target/
+*/target/
+target/
+
+#bin directory
+/bin/
+*/*/bin/
+*/bin/
+
+#class files
+*.class
+
+#log files
+*.log
+
