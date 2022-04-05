@@ -34,7 +34,7 @@ public class ValidationHandler extends ResponseEntityExceptionHandler {
 
     private String trimFieldName(String fieldName) {
         return fieldName.contains(DOT_CHARACTER)
-                ? fieldName.substring(fieldName.lastIndexOf(DOT_CHARACTER))
+                ? fieldName.substring(fieldName.lastIndexOf(DOT_CHARACTER) + 1)
                 : fieldName;
     }
 }

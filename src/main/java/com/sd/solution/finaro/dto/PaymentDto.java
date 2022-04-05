@@ -1,7 +1,9 @@
 package com.sd.solution.finaro.dto;
 
+import com.sd.solution.finaro.validation.SecondOrder;
 import com.sd.solution.finaro.validation.annotation.CheckCurrency;
 import java.math.BigDecimal;
+import javax.validation.GroupSequence;
 import javax.validation.Valid;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
@@ -10,6 +12,7 @@ import javax.validation.constraints.PositiveOrZero;
 import lombok.Data;
 
 @Data
+@GroupSequence({PaymentDto.class, SecondOrder.class})
 public class PaymentDto {
 
     @NotNull(message = "Invoice is required.")
@@ -21,7 +24,7 @@ public class PaymentDto {
     private BigDecimal amount;
 
     @NotBlank(message = "Currency is required.")
-    @CheckCurrency
+    @CheckCurrency(groups = SecondOrder.class)
     private String currency;
 
     @NotNull(message = "Cardholder is required.")
