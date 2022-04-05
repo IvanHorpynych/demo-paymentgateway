@@ -1,9 +1,13 @@
-package com.sd.solution.finaro.utils;
+package com.sd.solution.finaro.processor;
 
-public class PCIRestrictionUtils {
+import lombok.SneakyThrows;
+import lombok.experimental.UtilityClass;
 
-    public static String maskString(String strText, int start, int end, char maskChar)
-            throws Exception {
+@UtilityClass
+public class SanitizeUtils {
+
+    @SneakyThrows
+    public String maskString(String strText, int start, int end, char maskChar) {
 
         if (strText == null || strText.equals("")) {
             return "";

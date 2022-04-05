@@ -11,6 +11,10 @@ import lombok.Data;
 @AllArgsConstructor
 public class ResponseDto {
 
+    public ResponseDto(Boolean approved) {
+        this.approved = approved;
+    }
+
     private Boolean approved;
 
     @JsonInclude(NON_NULL)

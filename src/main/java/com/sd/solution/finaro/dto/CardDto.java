@@ -1,5 +1,8 @@
 package com.sd.solution.finaro.dto;
 
+import static com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.sd.solution.finaro.validation.SecondOrder;
 import com.sd.solution.finaro.validation.annotation.CheckExpiry;
 import javax.validation.GroupSequence;
@@ -26,6 +29,7 @@ public class CardDto {
     @NotBlank(message = "Card cvv is required.")
     @Size(min = 3, max = 3, message = "Card cvv length should be 3")
     @Digits(integer = 3, fraction = 0, message = "Card cvv field allows only digit character")
+    @JsonInclude(NON_NULL)
     private String cvv;
 
 }

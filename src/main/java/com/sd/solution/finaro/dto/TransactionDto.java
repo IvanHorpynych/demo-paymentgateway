@@ -12,8 +12,8 @@ import javax.validation.constraints.PositiveOrZero;
 import lombok.Data;
 
 @Data
-@GroupSequence({PaymentDto.class, SecondOrder.class})
-public class PaymentDto {
+@GroupSequence({TransactionDto.class, SecondOrder.class})
+public class TransactionDto {
 
     @NotNull(message = "Invoice is required.")
     @Positive(message = "Invoice number must be positive.")

@@ -1,7 +1,11 @@
 spring:
+  h2:
+    console.enabled: true
   config:
     activate:
       on-profile: local
+    encrypt:
+      secret: secret-key-12345
   datasource:
     url: jdbc:h2:mem:finarodb
     driver-class-name: org.h2.Driver
@@ -9,11 +13,21 @@ spring:
     password: password
   jpa:
     database-platform: org.hibernate.dialect.H2Dialect
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    hibernate:
+      ddl-auto: create-drop
 
 springdoc:
   swagger-ui:
     path: /finaro-swagger.html
     operationsSorter: method
+
+config:
+  encrypt:
+    secret: 'secret-key-12345'
 
 logging:
   level:
