@@ -11,6 +11,7 @@ public class CardProcessor {
         cardDto.setExpiry(
                 SanitizeUtils.maskString(
                         cardDto.getExpiry(), 0, cardDto.getExpiry().length(), '*'));
+        cardDto.setCvv(null);
     }
 
 }

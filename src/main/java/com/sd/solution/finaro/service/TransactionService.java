@@ -25,12 +25,12 @@ public class TransactionService {
     private final CardholderRepository cardholderRepository;
     private final CardRepository cardRepository;
 
-    public void persistTransaction(TransactionDto transactionDto) {
+    public TransactionDto persistTransaction(TransactionDto transactionDto) {
         Transaction transaction = mapper.transactionDtoToTransaction(transactionDto);
-        persistNestedObjects(transaction);
+        refreshNestedObjects(transaction);
 
         try {
-            transactionRepository.save(transaction);
+            return convertAndSanitizeTransaction(transactionRepository.save(transaction));
         } catch (DataIntegrityViolationException e) {
             throw new NotUniqueInvoiceException(transaction.getInvoice());
         }
@@ -39,14 +39,17 @@ public class TransactionService {
     public TransactionDto getTransaction(Long invoice) {
         Optional<Transaction> transactionOpt = transactionRepository.findByInvoice(invoice);
         if (transactionOpt.isPresent()) {
-            TransactionDto result = mapper.transactionToTransactionDto(transactionOpt.get());
-            TransactionProcessor.sanitize(result);
-            return result;
+            return convertAndSanitizeTransaction(transactionRepository.save(transactionOpt.get()));
         }
         throw new InvoiceNotFoundException(invoice);
     }
 
-    private void persistNestedObjects(Transaction transaction) {
+    private TransactionDto convertAndSanitizeTransaction(Transaction transaction) {
+        TransactionDto result = mapper.transactionToTransactionDto(transaction);
+        return TransactionProcessor.sanitize(result);
+    }
+
+    private void refreshNestedObjects(Transaction transaction) {
         transaction.setCard(getOrSaveCard(transaction.getCard()));
         transaction.setCardholder(getOrSaveCardholder(transaction.getCardholder()));
     }

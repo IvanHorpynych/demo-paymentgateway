@@ -6,9 +6,10 @@ import lombok.experimental.UtilityClass;
 @UtilityClass
 public class TransactionProcessor {
 
-    public void sanitize(TransactionDto transactionDto) {
+    public TransactionDto sanitize(TransactionDto transactionDto) {
         CardholderProcessor.sanitize(transactionDto.getCardholder());
         CardProcessor.sanitize(transactionDto.getCard());
+        return transactionDto;
     }
 
 }
