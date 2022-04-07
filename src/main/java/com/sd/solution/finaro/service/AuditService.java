@@ -23,7 +23,7 @@ public class AuditService {
     @Value("${config.audit.filepath}")
     private String filepath;
 
-    @AfterReturning(pointcut = "execution(* com.sd.solution.finaro.service.TransactionService.persistTransaction(..))", returning = "transactionDto")
+    @AfterReturning(pointcut = "execution(* com.sd.solution.finaro.service.TransactionService.persist(..))", returning = "transactionDto")
     public void auditLog(TransactionDto transactionDto) {
         try (FileWriter file = new FileWriter(filepath, true)) {
             String jsonString = objectToJsonString(transactionDto);

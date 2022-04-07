@@ -7,6 +7,7 @@ import lombok.experimental.UtilityClass;
 public class TransactionProcessor {
 
     public TransactionDto sanitize(TransactionDto transactionDto) {
+        transactionDto.setAmount(transactionDto.getAmount().stripTrailingZeros());
         CardholderProcessor.sanitize(transactionDto.getCardholder());
         CardProcessor.sanitize(transactionDto.getCard());
         return transactionDto;

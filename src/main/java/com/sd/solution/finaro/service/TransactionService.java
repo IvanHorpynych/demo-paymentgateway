@@ -25,7 +25,7 @@ public class TransactionService {
     private final CardholderRepository cardholderRepository;
     private final CardRepository cardRepository;
 
-    public TransactionDto persistTransaction(TransactionDto transactionDto) {
+    public TransactionDto persist(TransactionDto transactionDto) {
         Transaction transaction = mapper.transactionDtoToTransaction(transactionDto);
         refreshNestedObjects(transaction);
 
@@ -36,10 +36,10 @@ public class TransactionService {
         }
     }
 
-    public TransactionDto getTransaction(Long invoice) {
+    public TransactionDto retrieve(Long invoice) {
         Optional<Transaction> transactionOpt = transactionRepository.findByInvoice(invoice);
         if (transactionOpt.isPresent()) {
-            return convertAndSanitizeTransaction(transactionRepository.save(transactionOpt.get()));
+            return convertAndSanitizeTransaction(transactionOpt.get());
         }
         throw new InvoiceNotFoundException(invoice);
     }

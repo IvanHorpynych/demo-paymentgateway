@@ -49,7 +49,7 @@ public class ValidationHandler extends ResponseEntityExceptionHandler {
     public ResponseEntity<Object> handleInvoiceNotFound(InvoiceNotFoundException ex) {
         var errors =
                 Map.of("invoice", String.format("Invoice not found: %s", ex.getInvoice()));
-        return new ResponseEntity<>(new ResponseDto(false, errors), HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(errors, HttpStatus.BAD_REQUEST);
     }
 
     private String trimFieldName(String fieldName) {

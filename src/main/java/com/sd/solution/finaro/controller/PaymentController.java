@@ -24,14 +24,14 @@ public class PaymentController {
     @PostMapping
     public ResponseDto submitPayment(@Valid @RequestBody TransactionDto transactionDto) {
         log.info("Received transaction: {}", transactionDto);
-        transactionService.persistTransaction(transactionDto);
+        transactionService.persist(transactionDto);
         return new ResponseDto(true);
     }
 
     @GetMapping("/{invoice}")
     public TransactionDto retrievePriorTransaction(@PathVariable Long invoice) {
         log.info("Retrieve transaction by invoice: {}", invoice);
-        return transactionService.getTransaction(invoice);
+        return transactionService.retrieve(invoice);
     }
 
 }

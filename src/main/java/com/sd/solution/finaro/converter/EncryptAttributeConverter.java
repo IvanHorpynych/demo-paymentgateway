@@ -13,7 +13,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 @Component
-public class AttributeEncryptor implements AttributeConverter<String, String> {
+public class EncryptAttributeConverter implements AttributeConverter<String, String> {
 
     private static final String AES = "AES";
 
@@ -21,7 +21,7 @@ public class AttributeEncryptor implements AttributeConverter<String, String> {
     private final Cipher cipher;
 
     @SneakyThrows
-    public AttributeEncryptor(@Value("${config.encrypt.secret}") String secret) {
+    public EncryptAttributeConverter(@Value("${config.encrypt.secret}") String secret) {
         key = new SecretKeySpec(secret.getBytes(), AES);
         cipher = Cipher.getInstance(AES);
     }
